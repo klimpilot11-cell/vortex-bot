@@ -8,6 +8,36 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN")
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
 
+from aiogram.filters import CommandStart
+from aiogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
+
+PHOTO_URL = "https://github.io"
+WEBAPP_URL = "https://github.io"
+CHANNEL_URL = "https://t.me"
+CHAT_URL = "https://t.me"
+
+@dp.message(CommandStart())
+async def cmd_start(message: Message):
+    kb = InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="🎰 Играть", web_app=WebAppInfo(url=WEBAPP_URL))],
+        [
+            InlineKeyboardButton(text="Канал ↗", url=CHANNEL_URL),
+            InlineKeyboardButton(text="Чат ↗", url=CHAT_URL)
+        ]
+    ])
+    caption = (
+        "👑 <b>VORTEX — ИГРОВОЙ БОТ В TELEGRAM</b>\n\n"
+        "🎁 <b>Бесплатный кейс</b> каждый день\n"
+        "🚀 Краш с овцой, мины, кейсы и апгрейд\n"
+        "💎 Выигрывай призы и забирай их в Telegram\n\n"
+        "👇 Нажми <b>«Играть»</b>, чтобы запустить приложение:"
+    )
+    try:
+        await message.answer_photo(photo=PHOTO_URL, caption=caption, reply_markup=kb, parse_mode="HTML")
+    except Exception:
+        await message.answer(text=caption, reply_markup=kb, parse_mode="HTML")
+
+
 async def handle_home(request):
     return web.Response(text="VORTEX Bot is running!")
 
