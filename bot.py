@@ -12,7 +12,7 @@ from aiogram.filters import CommandStart
 from aiogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 
 PHOTO_URL = "https://github.io"
-WEBAPP_URL = "https://github.io"
+WEBAPP_URL = "https://klimpilot11-cell.github.io/vortex/"
 CHANNEL_URL = "https://t.me"
 CHAT_URL = "https://t.me"
 
